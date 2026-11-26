@@ -3,117 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tradespeople — the AI back office for UK trades</title>
-<meta name="description" content="Tradespeople is an AI back office for UK sole traders. It works inside WhatsApp to answer enquiries, book jobs into your calendar and get your invoices out.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Doddle</title>
+<meta name="description" content="Your assistant in WhatsApp that knows the trade like you do.">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img class="brand-mark" src="logo-120.png" alt="" width="28" height="28"> Tradespeople</a>
+<div class="page">
+  <div class="brand">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2a3a5c"/><path d="M14 4.5c.6 5.3 4.2 8.9 9.5 9.5-5.3.6-8.9 4.2-9.5 9.5-.6-5.3-4.2-8.9-9.5-9.5 5.3-.6 8.9-4.2 9.5-9.5z" fill="#f9f8f5"/></svg>
+    Doddle
   </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <img class="hero-mark" src="logo.png" alt="Tradespeople" width="72" height="72">
-      <h1>The office manager you can’t afford.</h1>
-      <p class="lede">
-        Tradespeople is an AI back office for UK sole traders. It works inside the
-        WhatsApp you already use — answering enquiries, booking jobs into your
-        calendar and getting your invoices out, so you can get on with the job.
-      </p>
-      <a class="cta" href="mailto:nathan.cavaglione@gmail.com?subject=Tradespeople%20pilot">Join the pilot</a>
-      <span class="cta-note">Currently running a limited beta with UK electricians, plumbers and handymen.</span>
+  <main>
+    <h1>Consider it done.</h1>
+    <p class="lede">Your assistant in WhatsApp that knows the trade like you do.</p>
+
+    <!-- 1. Number -->
+    <form id="step-phone" class="step" novalidate>
+      <div class="row">
+        <div class="phone-field">
+          <div class="country" id="country" hidden>
+            <button type="button" class="country-button" id="country-button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code">
+              <span id="country-label">Country</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu country-menu" id="country-menu" hidden>
+              <input id="country-search" type="text" placeholder="Search" aria-label="Search countries" autocomplete="off" spellcheck="false" data-no-autofocus>
+              <ul id="country-list" class="menu-list" role="listbox" aria-label="Countries"></ul>
+            </div>
+          </div>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" aria-label="Your mobile number" required>
+        </div>
+        <button type="submit">Say the word</button>
+      </div>
+      <div id="turnstile"></div>
+      <p class="small">Private beta with a few UK trades. We'll be in touch on WhatsApp.</p>
+    </form>
+
+    <!-- 2. Code -->
+    <form id="step-code" class="step" hidden novalidate>
+      <p class="label" id="code-label">Enter the code we sent you.</p>
+      <div class="row">
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="6-digit code" required>
+        <button type="submit">Continue</button>
+      </div>
+      <button type="button" class="link" id="change-number">Use a different number</button>
+    </form>
+
+    <!-- 3. About you -->
+    <form id="step-details" class="step stack" hidden novalidate>
+      <p class="label">About you</p>
+      <input id="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+      <input id="company" type="text" autocomplete="organization" placeholder="Company name (optional)" aria-label="Company name (optional)">
+      <div class="combo">
+        <input id="trade" type="text" placeholder="Your trade" aria-label="Your trade" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="trade-list" aria-autocomplete="list" required>
+        <ul id="trade-list" class="menu menu-list trade-menu" role="listbox" aria-label="Trades" hidden></ul>
+      </div>
+      <input id="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+      <button type="submit">Continue</button>
+    </form>
+
+    <!-- 4. Done -->
+    <div id="step-done" class="step" hidden>
+      <p class="done" id="done-title">You're on the waiting list.</p>
+      <p class="small" id="done-body">We'll be in touch soon.</p>
     </div>
-  </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2>The problem</h2>
-      <p class="lede" style="max-width:36rem;margin-bottom:0">
-        Most solo trades run their business on WhatsApp, a paper diary and a pile of
-        disconnected apps. Leads fall through the cracks and admin bleeds into nights
-        and weekends. Being the technician and running the business are two different
-        jobs — and you’re doing both at once.
-      </p>
-    </div>
-  </section>
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
 
-  <section class="band">
-    <div class="wrap">
-      <h2>What it does</h2>
-      <ul class="items">
-        <li>
-          <h3>Answers your enquiries</h3>
-          <p>Connects to your WhatsApp and replies to new customers in minutes, not
-             the next evening. It asks the right questions to size up the job before
-             you’ve even seen the message.</p>
-        </li>
-        <li>
-          <h3>Books the work in</h3>
-          <p>Reads your Google Calendar or iCal so it knows when you’re free, proposes
-             realistic slots, and writes confirmed jobs straight back to your diary.
-             Nothing gets booked without your say-so.</p>
-        </li>
-        <li>
-          <h3>Handles quotes and invoices</h3>
-          <p>Syncs with Xero or QuickBooks. Raise the invoice from the job, send it on
-             WhatsApp, and let it chase the ones that go quiet.</p>
-        </li>
-        <li>
-          <h3>Remembers every customer</h3>
-          <p>Past jobs, addresses, photos and chat history in one place — so repeat
-             customers get treated like repeat customers.</p>
-        </li>
-        <li>
-          <h3>Takes voice notes</h3>
-          <p>“Invoice the Camden job, and tell my 2pm I’m running late.” Send it a
-             voice note between jobs and it gets done.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2>Who it’s for</h2>
-      <p class="trades">
-        UK sole traders and small teams with plenty of call-outs — electricians,
-        plumbers, gas engineers, appliance repair techs, handymen, boiler and heating
-        engineers, and the trades either side of them.
-      </p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2>Get in touch</h2>
-      <p class="trades" style="margin-bottom:1.5rem">
-        We’re onboarding a small group of beta testers by hand. If that sounds like
-        you, drop us a line and we’ll set you up.
-      </p>
-      <a class="cta" href="mailto:nathan.cavaglione@gmail.com?subject=Tradespeople%20pilot">nathan.cavaglione@gmail.com</a>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <span>© 2026 Unit 37 OÜ, trading as Tradespeople</span>
-    <span class="spacer"></span>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-  </div>
-</footer>
-
+  <footer>
+    <span>Doddle AI Ltd · Registered in England and Wales, company no. 17599856<br>20 Wenlock Road, London N1 7GU</span>
+    <nav><a href="https://app.doddle.pro/legal/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="https://app.doddle.pro/legal/terms.html" target="_blank" rel="noopener">Terms</a></nav>
+  </footer>
+</div>
+<script src="vendor/libphonenumber-min-1.11.20.js"></script>
+<script src="waitlist.js?v=11"></script>
 </body>
 </html>
